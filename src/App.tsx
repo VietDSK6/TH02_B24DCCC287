@@ -1,10 +1,9 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
-import CountryList from './components/CountryList';
-import CountryDetail from './components/CountryDetail';
-import CurrencyConverter from './components/CurrencyConverter';
-import MovieSearch from './components/MovieSearch';
-import MovieDetail from './components/MovieDetail';
+import WeatherApp from './components/WeatherApp';
+import StudentList from './components/StudentList';
+import StudentDetail from './components/StudentDetail';
+import NewsList from './components/NewsList';
 
 function App() {
   return (
@@ -14,24 +13,23 @@ function App() {
           <h1>TH02 - B24DCCC287</h1>
           <ul>
             <li>
-              <Link to="/">Bài 1: Tra cứu Quốc gia</Link>
+              <Link to="/">Bài 1: Ứng dụng Thời tiết</Link>
             </li>
             <li>
-              <Link to="/currency">Bài 2: Quy đổi Tiền tệ</Link>
+              <Link to="/students">Bài 2: Danh sách Sinh viên</Link>
             </li>
             <li>
-              <Link to="/movies">Bài 3: Tìm kiếm Phim</Link>
+              <Link to="/news">Bài 3: Tin tức Vũ trụ</Link>
             </li>
           </ul>
         </nav>
 
         <div className="container">
           <Routes>
-            <Route path="/" element={<CountryList />} />
-            <Route path="/country/:countryName" element={<CountryDetail />} />
-            <Route path="/currency" element={<CurrencyConverter />} />
-            <Route path="/movies" element={<MovieSearch />} />
-            <Route path="/movie/:imdbID" element={<MovieDetail />} />
+            <Route path="/" element={<WeatherApp />} />
+            <Route path="/students" element={<StudentList />} />
+            <Route path="/student/:studentId" element={<StudentDetail />} />
+            <Route path="/news" element={<NewsList />} />
           </Routes>
         </div>
       </div>

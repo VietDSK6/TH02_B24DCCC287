@@ -1,75 +1,75 @@
-export interface Country {
-  name: {
-    common: string;
-    official: string;
-  };
-  flags: {
-    png: string;
-    svg: string;
-    alt?: string;
-  };
-  capital: string;
-  population: number;
-  region: string;
-  area: number;
-  currencies?: {
-    [key: string]: {
-      name: string;
-      symbol: string;
+// Weather types
+export interface WeatherCondition {
+  weatherDesc: Array<{
+    value: string;
+  }>;
+}
+
+export interface CurrentCondition {
+  temp_C: string;
+  temp_F: string;
+  weatherDesc: Array<{
+    value: string;
+  }>;
+  humidity: string;
+  windspeedKmph: string;
+  windspeedMiles: string;
+  FeelsLikeC: string;
+  FeelsLikeF: string;
+}
+
+export interface WeatherResponse {
+  current_condition: CurrentCondition[];
+  nearest_area: Array<{
+    areaName: Array<{
+      value: string;
+    }>;
+    country: Array<{
+      value: string;
+    }>;
+  }>;
+}
+
+// Student types
+export interface Student {
+  id: number;
+  name: string;
+  username: string;
+  email: string;
+  address: {
+    street: string;
+    suite: string;
+    city: string;
+    zipcode: string;
+    geo: {
+      lat: string;
+      lng: string;
     };
   };
-  languages?: {
-    [key: string]: string;
+  phone: string;
+  website: string;
+  company: {
+    name: string;
+    catchPhrase: string;
+    bs: string;
   };
 }
 
-export interface ExchangeRates {
-  base_code: string;
-  rates: {
-    [key: string]: number;
-  };
+// News types
+export interface NewsArticle {
+  id: number;
+  title: string;
+  url: string;
+  image_url: string;
+  news_site: string;
+  summary: string;
+  published_at: string;
+  updated_at: string;
 }
 
-export interface Movie {
-  Title: string;
-  Year: string;
-  imdbID: string;
-  Type: string;
-  Poster: string;
-}
-
-export interface MovieDetail {
-  Title: string;
-  Year: string;
-  Rated: string;
-  Released: string;
-  Runtime: string;
-  Genre: string;
-  Director: string;
-  Writer: string;
-  Actors: string;
-  Plot: string;
-  Language: string;
-  Country: string;
-  Awards: string;
-  Poster: string;
-  Ratings: Array<{
-    Source: string;
-    Value: string;
-  }>;
-  Metascore: string;
-  imdbRating: string;
-  imdbVotes: string;
-  imdbID: string;
-  Type: string;
-  DVD: string;
-  BoxOffice: string;
-  Production: string;
-  Website: string;
-}
-
-export interface MovieSearchResponse {
-  Search: Movie[];
-  totalResults: string;
-  Response: string;
+export interface NewsResponse {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: NewsArticle[];
 }
