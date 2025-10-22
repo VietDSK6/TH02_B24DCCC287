@@ -84,7 +84,7 @@ const NewsList = () => {
                   {article.title}
                 </h3>
                 <p style={{ color: '#7f8c8d', fontSize: '0.9rem', marginBottom: '1rem' }}>
-                  📰 {article.news_site} • 📅 {formatDate(article.published_at)}
+                  {article.news_site} •  {formatDate(article.published_at)}
                 </p>
                 <p
                   style={{
